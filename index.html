@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Poster</title>
+<title>Poster Video</title>
 <style>
   html, body {
     margin: 0;
@@ -13,7 +13,7 @@
     overflow: hidden;
     background-color: #d9e8d4;
   }
-  .poster {
+  .poster-video {
     width: 100vw;
     height: 100vh;
     object-fit: contain;
@@ -22,6 +22,33 @@
 </style>
 </head>
 <body>
-  <img class="poster" src="268.png" alt="poster">
+  <video
+    id="poster"
+    class="poster-video"
+    src="poster.mp4"
+    autoplay
+    loop
+    muted
+    playsinline
+    preload="auto">
+  </video>
+
+  <script>
+    var v = document.getElementById('poster');
+    function tryPlay() {
+      var p = v.play();
+      if (p !== undefined) {
+        p.catch(function() {
+          // 若被浏览器阻止,再次尝试
+          setTimeout(tryPlay, 500);
+        });
+      }
+    }
+    window.addEventListener('load', tryPlay);
+    v.addEventListener('ended', function() {
+      v.currentTime = 0;
+      v.play();
+    });
+  </script>
 </body>
 </html>
